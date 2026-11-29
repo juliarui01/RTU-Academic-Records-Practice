@@ -80,3 +80,84 @@ nav .hov {
     }
 }
 
+
+/* ACADEMIC SUMMARY CARDS */
+.acad-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+    margin-bottom: 35px;
+}
+
+.acad-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.acad-card h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-top: 0;
+}
+
+.acad-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1d4ed8;
+    margin-bottom: 0;
+}
+
+.acad-status {
+    font-size: 20px;
+    font-weight: bold;
+    color: #15803d;
+    margin-bottom: 0;
+}
+
+/* COURSE GRADES TABLE */
+.acad-grades {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+.acad-grades h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.acad-grades table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.acad-grades th,
+.acad-grades td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.acad-grades th {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-size: 14px;
+}
+
+.acad-grades td {
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    .acad-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
