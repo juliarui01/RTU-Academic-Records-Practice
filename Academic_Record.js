@@ -85,6 +85,7 @@ const gpaDisplay = document.getElementById("currentGPA");
 const unitsDisplay = document.getElementById("unitsEnrolled");
 const standingDisplay = document.getElementById("academicStanding");
 const gradesDisplay = document.getElementById("courseGrades");
+const coursesCountDisplay = document.getElementById("totalCourses");
 
 // CALCULATE GPA AUTOMATICALLY
 function calculateGPA(courses) {
@@ -126,6 +127,7 @@ if (currentGPA <= 2.00) {
     standingDisplay.textContent = "Needs Improvement";
 }
 
+    coursesCountDisplay.textContent = records.courses.length;
     gradesDisplay.innerHTML = "";
 
     records.courses.forEach(function(course) {
