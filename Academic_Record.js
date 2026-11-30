@@ -2,8 +2,7 @@
 const academicRecords = {
 
     first: {
-        gpa: "1.75",
-        units: 21,
+    units: 21,
         standing: "Good Standing",
         courses: [
             {
@@ -34,7 +33,6 @@ const academicRecords = {
     },
 
     second: {
-        gpa: "1.50",
         units: 18,
         standing: "Good Standing",
         courses: [
@@ -60,7 +58,6 @@ const academicRecords = {
     },
 
     summer: {
-        gpa: "1.75",
         units: 6,
         standing: "Good Standing",
         courses: [
@@ -89,6 +86,23 @@ const unitsDisplay = document.getElementById("unitsEnrolled");
 const standingDisplay = document.getElementById("academicStanding");
 const gradesDisplay = document.getElementById("courseGrades");
 
+// CALCULATE GPA AUTOMATICALLY
+function calculateGPA(courses) {
+
+    let totalGradePoints = 0;
+    let totalUnits = 0;
+
+    courses.forEach(function(course) {
+        totalGradePoints += course.grade * course.units;
+        totalUnits += course.units;
+    });
+
+    if (totalUnits === 0) {
+        return "N/A";
+    }
+
+    return (totalGradePoints / totalUnits).toFixed(2);
+}
 
 // UPDATE ACADEMIC RECORDS
 function updateAcademicRecords() {
@@ -98,7 +112,7 @@ function updateAcademicRecords() {
 
     if (!records) return;
 
-    gpaDisplay.textContent = records.gpa;
+   gpaDisplay.textContent = calculateGPA(records.courses);
     unitsDisplay.textContent = records.units;
     standingDisplay.textContent = records.standing;
 
