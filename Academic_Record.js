@@ -113,7 +113,11 @@ function updateAcademicRecords() {
     if (!records) return;
 
    gpaDisplay.textContent = calculateGPA(records.courses);
-    unitsDisplay.textContent = records.units;
+    const totalUnits = records.courses.reduce(function(total, course) {
+    return total + course.units;
+}, 0);
+
+unitsDisplay.textContent = totalUnits;
     standingDisplay.textContent = records.standing;
 
     gradesDisplay.innerHTML = "";
