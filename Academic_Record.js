@@ -81,6 +81,7 @@ const academicRecords = {
 
 // GET HTML ELEMENTS
 const semesterSelect = document.getElementById("semester");
+const selectedSemesterDisplay = document.getElementById("selectedSemester");
 const gpaDisplay = document.getElementById("currentGPA");
 const unitsDisplay = document.getElementById("unitsEnrolled");
 const standingDisplay = document.getElementById("academicStanding");
@@ -110,6 +111,10 @@ function updateAcademicRecords() {
 
     const selectedSemester = semesterSelect.value;
     const records = academicRecords[selectedSemester];
+
+    const semesterText = semesterSelect.options[semesterSelect.selectedIndex].text;
+
+selectedSemesterDisplay.textContent = "Currently Viewing: " + semesterText;
 
     if (!records) return;
 
