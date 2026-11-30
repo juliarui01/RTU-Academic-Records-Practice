@@ -118,7 +118,13 @@ function updateAcademicRecords() {
 }, 0);
 
 unitsDisplay.textContent = totalUnits;
-    standingDisplay.textContent = records.standing;
+  const currentGPA = parseFloat(calculateGPA(records.courses));
+
+if (currentGPA <= 2.00) {
+    standingDisplay.textContent = "Good Standing";
+} else {
+    standingDisplay.textContent = "Needs Improvement";
+}
 
     gradesDisplay.innerHTML = "";
 
